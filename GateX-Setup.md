@@ -106,8 +106,8 @@ $ sudo nano /etc/xdg/openbox/autostart
 add the following in the last
 ```
 xset -dpms && xset s off
-(sleep 3s && logrotate -f /etc/logrotate.d/fbwheels) &
-(sleep 3s && env-cmd -f /etc/xdg/openbox/environment /opt/FuelBuddy\ Wheels/fuelbuddy-wheels --no-sandbox >> /var/log/fuelbuddy-wheels/wheels.log 2>&1) &
+logrotate -f /etc/logrotate.d/fbwheels
+(sleep 2s && env-cmd -f /etc/xdg/openbox/environment /opt/FuelBuddy\ Wheels/fuelbuddy-wheels --no-sandbox >> /var/log/fuelbuddy-wheels/wheels.log 2>&1) &
 ```
 
 Now you can test it out using command on remote ssh
