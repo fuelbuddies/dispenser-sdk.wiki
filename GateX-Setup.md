@@ -23,7 +23,7 @@ After reboot Setup ui dependencies login using your own laptop
 
 ```
 $ ssh user@hostname.local
-$ sudo apt install --no-install-recommends -y xserver-xorg xinit raspberrypi-ui-mods lxsession xterm
+$ sudo apt install --no-install-recommends -y xserver-xorg xinit raspberrypi-ui-mods lxsession xterm dbus-x11
 $ sudo reboot
 ```
 
@@ -114,4 +114,23 @@ Now you can test it out using command on remote ssh
 
 ```
 $ sudo startx openbox-session --
-``` 
+```
+
+to make it permanent
+```
+$ sudo cp /etc/X11/xinit/xinitrc /root/.xinitrc
+```
+
+replace `. /etc/X11/Xsession` with following in /root/.xinitrc
+```
+exec openbox-session
+```
+
+then to make it boot desktop always.
+```bash
+sudo nano /etc/rc.local
+```
+and add this line before the exit command
+
+```bash
+startx &
