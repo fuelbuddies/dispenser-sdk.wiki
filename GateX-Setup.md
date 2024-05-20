@@ -56,7 +56,7 @@ $ sudo systemctl restart dphys-swapfile
 ```
 
 
-Now setup application
+Now setup application. `MAKE SURE YOUR .env FILE IS CORRECT`
 ```
 $ sudo apt install -y git-core npm
 $ sudo npm install -g ts-node env-cmd
